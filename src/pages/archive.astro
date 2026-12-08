@@ -2,6 +2,26 @@
 import LegacyLayout from "../layouts/LegacyLayout.astro";
 import { practiceContests } from "../data/practiceContests";
 import PracticeContestList from "../components/PracticeContestList.astro";
+
+const meetingFolders = new Map([
+    [2026, "14TpEmFQJZtiO1HOb5RY8vRG3-iZ50gRY"],
+    [2025, "1AzUckiOOoys5-WYspIdHJVEoDg8_ZaWU"],
+    [2024, "1KtOf9X0HbgndtO6_JRAaPW13vhLVAE-u"],
+    [2023, "1WUMPiSiIewEE-RVD4REF5efEfYPnQ-oe"],
+    [2022, "1MQzyt1-eq8sDg-sVUeQUOHrsKW76FfcV"],
+]);
+
+const contestsByYear = new Map<number, typeof practiceContests>();
+for (const contest of practiceContests) {
+    const [year, month] = contest.meetingDate.split("-").map(Number);
+    const schoolYear = month >= 8 ? year : year - 1;
+    const contests = contestsByYear.get(schoolYear) ?? [];
+    contests.push(contest);
+    contestsByYear.set(schoolYear, contests);
+}
+
+const schoolYears = [...new Set([...meetingFolders.keys(), ...contestsByYear.keys()])].sort((a, b) => b - a);
+const latestContestYear = schoolYears.find((year) => contestsByYear.has(year));
 ---
 
 <LegacyLayout title="Archive" styles={["/css/archive.css"]}>
@@ -19,60 +39,32 @@ import PracticeContestList from "../components/PracticeContestList.astro";
                     Materials from past Math Team meetings.
                 </p>
 
-                <section id="practice-contests" class="practice-contests" aria-labelledby="practice-contests-title">
-                    <h5 id="practice-contests-title">Practice Contests</h5>
-                    <PracticeContestList contests={practiceContests} />
-                </section>
-
-                <div class="section">
-                    <h3>
-                        2026-27
-                    </h3>
-                    <iframe
-                                src="https://drive.google.com/embeddedfolderview?id=14TpEmFQJZtiO1HOb5RY8vRG3-iZ50gRY#list"
-                                style="width:90%; height:150px; border:0;">
-                    </iframe>
-                </div>
-
-                <div class="section">
-                    <h3>
-                        2025-26
-                    </h3>
-                    <iframe
-                                src="https://drive.google.com/embeddedfolderview?id=1AzUckiOOoys5-WYspIdHJVEoDg8_ZaWU#list"
-                                style="width:90%; height:150px; border:0;">
-                    </iframe>
-                </div> 
-
-                <div class="section">
-                    <h3>
-                        2024-25
-                    </h3>
-                    <iframe
-                                src="https://drive.google.com/embeddedfolderview?id=1KtOf9X0HbgndtO6_JRAaPW13vhLVAE-u#list"
-                                style="width:90%; height:150px; border:0;">
-                    </iframe>
-                </div> 
-
-                <div class="section">
-                    <h3>
-                        2023-24
-                    </h3>
-                    <iframe
-                                src="https://drive.google.com/embeddedfolderview?id=1WUMPiSiIewEE-RVD4REF5efEfYPnQ-oe#list"
-                                style="width:90%; height:150px; border:0;">
-                    </iframe>
-                </div> 
-
-                <div class="section">
-                    <h3>
-                        2022-23
-                    </h3>
-                    <iframe
-                                src="https://drive.google.com/embeddedfolderview?id=1MQzyt1-eq8sDg-sVUeQUOHrsKW76FfcV#list"
-                                style="width:90%; height:150px; border:0;">
-                    </iframe>
-                </div>
+                {schoolYears.map((year) => {
+                    const label = `${year}–${String(year + 1).slice(-2)}`;
+                    const folder = meetingFolders.get(year);
+                    const contests = contestsByYear.get(year);
+                    return (
+                        <section class="section" aria-labelledby={`school-year-${year}`}>
+                            <h3 id={`school-year-${year}`}>{label}</h3>
+                            {folder && (
+                                <>
+                                    <h5>Meeting Materials</h5>
+                                    <iframe
+                                        title={`${label} meeting materials`}
+                                        src={`https://drive.google.com/embeddedfolderview?id=${folder}#list`}
+                                        style="width:90%; height:150px; border:0;"
+                                    />
+                                </>
+                            )}
+                            {contests && (
+                                <div class="practice-contests" id={year === latestContestYear ? "practice-contests" : undefined}>
+                                    <h5>Practice Contests</h5>
+                                    <PracticeContestList contests={contests} />
+                                </div>
+                            )}
+                        </section>
+                    );
+                })}
                 
                 <div class="section">
                     <h3>

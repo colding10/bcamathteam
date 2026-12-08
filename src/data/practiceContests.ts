@@ -5,8 +5,14 @@ export type PracticeContest = {
     solutionsHref?: string;
 };
 
-// Keep the most recent meeting first for the homepage feature.
+// List meetings in reverse chronological order.
 export const practiceContests: PracticeContest[] = [
+    {
+        title: "AIME Problem Set",
+        meetingDate: "2026-12-05",
+        problemsHref: "/practice-contests/2026-12-05-aime-problem-set.pdf",
+        solutionsHref: "/practice-contests/2026-12-05-aime-problem-set-solutions.pdf",
+    },
     {
         title: "OMMC 2022 Mock AMC 10",
         meetingDate: "2026-10-17",
