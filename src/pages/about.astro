@@ -1,7 +1,7 @@
 ---
 import LegacyLayout from "../layouts/LegacyLayout.astro";
 
-const captains = [
+const seniorLeadership: { name: string; photo?: string; bio?: string }[] = [
     {
         name: "Aalok Pathak",
         photo: "/images/leadership_26-27/aalok-pathak.jpg",
@@ -12,6 +12,18 @@ const captains = [
         photo: "/images/leadership_26-27/michael-pylypovych.jpg",
         bio: "Hi, I'm Michael, a senior in the science academy at BCA! I joined Math Team in ninth grade and have been coming ever since. I enjoy algebra and number theory. Besides math, I like playing chess and volleyball. I also love the outdoors!",
     },
+    {
+        name: "Skanda Ramanathan",
+        photo: "/images/leadership_26-27/skanda-ramanathan.jpg",
+        bio: "Hi, I'm Skanda, a senior in the science academy at BCA! I started coming to math team in freshman year and have enjoyed coming since. I like algebra and combinatorics. Apart from math, I also love to play soccer and playing outside.",
+    },
+    {
+        name: "Abigail Karpova",
+        photo: "/images/leadership_26-27/abigail-karpova.jpg",
+        bio: "Hello, I’m Abigail! I’m a senior in the visual arts academy of BCA and have been attending BCA Math Team since ninth grade. I enjoy combinatorics and attending summer math programs. Outside math, I enjoy rock-climbing (bouldering) and spending time outside.",
+    },
+    { name: "Joshua Lee" },
+    { name: "Danny Paik" },
 ];
 ---
 
@@ -59,18 +71,20 @@ const captains = [
 
                 <div class="row">
                     <div class="col s12">
-                        <div class="card grey lighten-4">
+                        <div class="card grey lighten-4" id="captains">
                             <div class="card-content black-text">
-                                <span class="card-title" id="captains">Captains</span>
-                                <div class="captains" aria-labelledby="captains">
-                                    {captains.map((captain) => (
-                                        <article class="captain">
-                                            <div class="captain-profile">
-                                                <h5>{captain.name}</h5>
-                                                <img src={captain.photo} alt={captain.name}
-                                                    width="150" height="220" loading="lazy" />
+                                <span class="card-title" id="senior-leadership">Senior Leadership</span>
+                                <div aria-labelledby="senior-leadership">
+                                    {seniorLeadership.map((member) => (
+                                        <article class="leader">
+                                            <div class="leader-profile">
+                                                <h5>{member.name}</h5>
+                                                {member.photo && (
+                                                    <img src={member.photo} alt={member.name}
+                                                        width="150" height="220" loading="lazy" />
+                                                )}
                                             </div>
-                                            <p>{captain.bio}</p>
+                                            {member.bio && <p>{member.bio}</p>}
                                         </article>
                                     ))}
                                 </div>
@@ -174,7 +188,7 @@ const captains = [
 </LegacyLayout>
 
 <style>
-    .captain {
+    .leader {
         display: grid;
         grid-template-columns: 180px minmax(0, 1fr);
         align-items: center;
@@ -182,25 +196,26 @@ const captains = [
         padding: 1.25rem 0;
     }
 
-    .captain + .captain {
+    .leader + .leader {
         border-top: 1px solid #ddd;
     }
 
-    .captain-profile h5 {
-        margin: 0 0 0.65rem;
+    .leader-profile h5 {
+        margin: 0;
         font-size: 1rem;
         font-weight: bold;
         line-height: 1.5;
     }
 
-    .captain-profile img {
+    .leader-profile img {
         display: block;
+        margin-top: 0.65rem;
         max-width: 100%;
         object-fit: cover;
     }
 
     @media (max-width: 600px) {
-        .captain {
+        .leader {
             grid-template-columns: minmax(0, 1fr);
             gap: 1rem;
         }
