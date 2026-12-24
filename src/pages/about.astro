@@ -1,7 +1,7 @@
 ---
 import LegacyLayout from "../layouts/LegacyLayout.astro";
 
-const seniorLeadership: { name: string; photo?: string; bio?: string }[] = [
+const seniorLeadership: { name: string; photo?: string; photoScale?: number; photoOrigin?: string; bio?: string }[] = [
     {
         name: "Aalok Pathak",
         photo: "/images/leadership_26-27/aalok-pathak.jpg",
@@ -15,11 +15,14 @@ const seniorLeadership: { name: string; photo?: string; bio?: string }[] = [
     {
         name: "Skanda Ramanathan",
         photo: "/images/leadership_26-27/skanda-ramanathan.jpg",
+        photoScale: 1.1,
         bio: "Hi, I'm Skanda, a senior in the science academy at BCA! I started coming to math team in freshman year and have enjoyed coming since. I like algebra and combinatorics. Apart from math, I also love to play soccer and playing outside.",
     },
     {
         name: "Abigail Karpova",
         photo: "/images/leadership_26-27/abigail-karpova.jpg",
+        photoScale: 1.4,
+        photoOrigin: "44% 91%",
         bio: "Hello, I’m Abigail! I’m a senior in the visual arts academy of BCA and have been attending BCA Math Team since ninth grade. I enjoy combinatorics and attending summer math programs. Outside math, I enjoy rock-climbing (bouldering) and spending time outside.",
     },
     { name: "Joshua Lee" },
@@ -80,8 +83,14 @@ const seniorLeadership: { name: string; photo?: string; bio?: string }[] = [
                                             <div class="leader-profile">
                                                 <h5>{member.name}</h5>
                                                 {member.photo && (
-                                                    <img src={member.photo} alt={member.name}
-                                                        width="150" height="220" loading="lazy" />
+                                                    <div class="leader-portrait">
+                                                        <img src={member.photo} alt={member.name}
+                                                            width="150" height="220" loading="lazy"
+                                                            style={member.photoScale ? {
+                                                                transform: `scale(${member.photoScale})`,
+                                                                transformOrigin: member.photoOrigin,
+                                                            } : undefined} />
+                                                    </div>
                                                 )}
                                             </div>
                                             {member.bio && <p>{member.bio}</p>}
@@ -207,10 +216,18 @@ const seniorLeadership: { name: string; photo?: string; bio?: string }[] = [
         line-height: 1.5;
     }
 
-    .leader-profile img {
-        display: block;
+    .leader-portrait {
+        width: 150px;
         margin-top: 0.65rem;
         max-width: 100%;
+        aspect-ratio: 150 / 220;
+        overflow: hidden;
+    }
+
+    .leader-portrait img {
+        display: block;
+        width: 100%;
+        height: 100%;
         object-fit: cover;
     }
 
